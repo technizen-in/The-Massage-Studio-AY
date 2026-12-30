@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9e8df">
+<title>The Massage Studio AY | Massage & Relaxation in Mareeba</title>
+<meta name="description" content="Visit The Massage Studio AY at Shop 12, 166 Byrnes Street, Mareeba, Queensland. Contact the studio for massage enquiries and appointments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --cream:#f5f3ed;
+ --white:#fffefa;
+ --green:#435b4c;
+ --deep:#263b30;
+ --sage:#a4ae96;
+ --clay:#b77d68;
+ --gold:#b99d70;
+ --muted:#777a71;
+ --line:#e5e1d7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--deep);line-height:1.7}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+button{font:inherit}
+.container{width:min(1160px,90%);margin:auto}
+h1,h2,h3{font-family:'Playfair Display',serif;line-height:1.18}
+h2{font-size:clamp(34px,5vw,53px)}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--clay)}
+.section{padding:90px 0}
+.section-heading{max-width:650px;margin-bottom:38px}
+.section-heading h2{margin:12px 0}
+.section-heading p{color:var(--muted)}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ padding:14px 23px;border-radius:3px;font-size:11px;
+ font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:.25s
+}
+.btn-green{background:var(--green);color:white}
+.btn-clay{background:var(--clay);color:white}
+.btn-outline{border:1px solid #ffffffa0;color:white}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #263b301c}
+.topbar{background:var(--deep);color:white;padding:8px 0;font-size:11px}
+.topbar .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.topbar a{color:#e4c5a8}
+header{position:sticky;top:0;z-index:30;background:#fffefaea;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-symbol{
+ width:43px;height:43px;border:1px solid var(--sage);border-radius:50%;
+ display:grid;place-items:center;color:var(--green);font-family:'Playfair Display';font-size:22px
+}
+.brand-name{font-family:'Playfair Display';font-size:19px;font-weight:700;line-height:1.1}
+.brand-name small{display:block;font:700 8px 'DM Sans';letter-spacing:2.5px;color:var(--clay);margin-top:6px}
+.nav-links{display:flex;align-items:center;gap:25px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.nav-links a:not(.btn):hover{color:var(--clay)}
+.menu-btn{display:none;background:none;border:0;color:var(--green);font-size:27px;cursor:pointer}
+
+.hero{min-height:690px;position:relative;display:flex;align-items:center;overflow:hidden;background:#34483b}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#263b30e8 0%,#263b30b8 48%,#263b3020 100%)}
+.hero-content{position:relative;z-index:2;color:white;max-width:700px;padding:100px 0}
+.hero .eyebrow{color:#e5c3a6}
+.hero h1{font-size:clamp(50px,7.5vw,85px);margin:20px 0;letter-spacing:-1.5px}
+.hero h1 em{font-style:normal;color:#d8c9ad}
+.hero-content p{max-width:490px;color:#f1eee8;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}
+.hero-caption{margin-top:60px;padding-top:18px;border-top:1px solid #ffffff60;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#eee}
+
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.intro-photos{position:relative;padding:0 35px 30px 0}
+.intro-photos img:first-child{height:430px}
+.intro-photos img:last-child{position:absolute;width:45%;height:190px;right:0;bottom:0;border:9px solid var(--white)}
+.intro-copy h2{margin:13px 0 20px}
+.intro-copy h2 span{color:var(--clay)}
+.intro-copy p{color:var(--muted);margin-bottom:15px}
+.intro-copy .btn{margin-top:12px}
+
+.philosophy{background:var(--cream);padding:55px 0}
+.philosophy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.philosophy-item{border-left:2px solid var(--sage);padding-left:18px}
+.philosophy-item h3{font-size:22px;margin-bottom:7px}
+.philosophy-item p{font-size:12px;color:var(--muted)}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.service-card{background:var(--cream);border:1px solid var(--line);padding:28px}
+.service-icon{
+ width:48px;height:48px;border-radius:50%;background:#e7e9df;
+ display:grid;place-items:center;font-size:22px;margin-bottom:18px
+}
+.service-card h3{font-size:22px;margin-bottom:10px}
+.service-card p{font-size:13px;color:var(--muted)}
+.service-note{font-size:11px;color:var(--muted);margin-top:18px}
+
+.gallery{background:#eef0e9}
+.gallery-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-template-rows:240px 210px 210px;gap:12px}
+.gallery-grid img{height:100%;transition:.3s;filter:saturate(.85)}
+.gallery-grid img:hover{transform:scale(1.012);filter:saturate(1.1)}
+.gallery-grid .tall{grid-row:span 2}
+.gallery-grid .wide{grid-column:span 2}
+.gallery-note{font-size:11px;color:var(--muted);margin-top:14px}
+
+.wellness-feature{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.wellness-feature img{height:450px}
+.wellness-feature h2{margin:12px 0 20px}
+.wellness-feature p{color:var(--muted);margin-bottom:15px}
+.wellness-feature .btn{margin-top:12px}
+
+.enquiry{background:var(--green);color:white;padding:65px 0}
+.enquiry-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.enquiry h2{max-width:680px}
+.enquiry p{color:#e1e7de;margin-top:12px;font-size:13px}
+.enquiry .btn{background:var(--white);color:var(--green);white-space:nowrap}
+
+.contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.contact h2{margin:12px 0 18px}
+.contact-copy>p{color:var(--muted)}
+.contact-list{display:grid;gap:18px;margin:28px 0}
+.contact-row{display:flex;align-items:center;gap:14px}
+.contact-icon{width:43px;height:43px;background:var(--white);border:1px solid var(--line);display:grid;place-items:center;font-size:17px}
+.contact-row strong{display:block;font-size:12px}
+.contact-row small{font-size:12px;color:var(--muted)}
+.contact-row a:hover{color:var(--clay)}
+.map{width:100%;height:400px;border:0}
+
+.promo{margin:80px auto;background:#e9eee4;color:#182017;padding:55px 50px;position:relative;overflow:hidden}
+.promo:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #78866a55;border-radius:50%;right:-70px;top:-110px;box-shadow:0 0 0 25px #78866a0b,0 0 0 50px #78866a08}
+.promo-inner{position:relative;z-index:1;max-width:780px}
+.promo .eyebrow{color:#64754d}
+.promo h2{font-size:clamp(34px,5vw,49px);margin:12px 0}
+.promo h3{font-family:'DM Sans';font-size:17px;margin-bottom:13px}
+.promo p{color:#5e6859;font-size:13px}
+.promo-price{font-size:20px;font-weight:800;margin:20px 0 5px;color:#182017}
+.promo-price span{color:var(--clay)}
+.promo-benefits{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 27px}
+.promo-benefits span{font-size:11px;font-weight:700;background:white;padding:8px 12px}
+.promo-actions{display:flex;gap:11px;flex-wrap:wrap}
+.promo .btn-dark{background:#182017;color:white}
+.promo .btn-orange{background:#d45b3b;color:white}
+.promo .btn-outline{border-color:#182017;color:#182017}
+
+footer{background:#263b30;color:white;padding:48px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding-bottom:35px}
+footer .brand-name{color:white}
+footer p,footer a{color:#cbd3c8;font-size:12px}
+footer h3{font-size:20px;margin-bottom:15px}
+.footer-links{display:grid;gap:9px}
+footer a:hover{color:#e4c5a8}
+.footer-bottom{border-top:1px solid #ffffff25;padding-top:22px;text-align:center;color:#aebdb1;font-size:11px}
+.footer-bottom a{color:#e4c5a8;text-decoration:underline}
+
+.floating-wa{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:#258b58;color:white;display:grid;place-items:center;font-size:26px;box-shadow:0 8px 25px #0004}
+.popup{position:fixed;inset:0;background:#14281ed9;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.popup-card{width:min(480px,100%);background:var(--cream);padding:35px;text-align:center;border-top:4px solid var(--clay);box-shadow:0 25px 80px #0005}
+.popup-logo{font-family:'Playfair Display';font-size:27px;font-weight:700}
+.popup-logo span{color:var(--clay)}
+.popup-card h2{font-size:29px;margin:10px 0 13px}
+.popup-card p{font-size:12px;color:var(--muted);margin-bottom:13px}
+.popup-contact{font-size:12px;font-weight:800;margin:16px 0;line-height:1.8}
+.popup-card .btn{width:100%;margin-top:8px}
+
+@media(max-width:850px){
+ .nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:var(--white);padding:22px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}
+ .nav-links.show{display:flex}
+ .menu-btn{display:block}
+ .hero{min-height:620px}
+ .intro,.wellness-feature,.contact-grid{grid-template-columns:1fr;gap:40px}
+ .intro-photos{max-width:650px}
+ .services-grid{grid-template-columns:1fr 1fr}
+ .philosophy-grid{gap:17px}
+ .enquiry-inner{align-items:flex-start;flex-direction:column}
+ .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:200px 180px 180px 180px}
+ .gallery-grid .tall{grid-row:span 2}
+ .gallery-grid .wide{grid-column:span 2}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .section{padding:65px 0}
+ .hero{min-height:590px}
+ .hero-content{padding:75px 0}
+ .hero h1{font-size:55px}
+ .hero-caption{margin-top:42px}
+ .intro-photos img:first-child{height:320px}
+ .intro-photos img:last-child{height:140px}
+ .philosophy-grid,.services-grid{grid-template-columns:1fr}
+ .gallery-grid{grid-template-rows:160px 140px 140px 140px;gap:8px}
+ .wellness-feature img{height:320px}
+ .promo{padding:35px 22px;margin:55px auto}
+ .promo-actions .btn{width:100%}
+ .map{height:310px}
+ .footer-grid{grid-template-columns:1fr}
+ .popup-card{padding:27px 22px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+ <div class="container">
+  <span>YOUR MOMENT OF CALM STARTS HERE</span>
+  <a href="tel:+61408928358">CALL +61 408 928 358</a>
+ </div>
+</div>
+
+<header>
+ <nav class="nav container">
+  <a href="#home" class="brand">
+   <span class="brand-symbol">AY</span>
+   <span class="brand-name">The Massage Studio AY<small>RELAX · RESTORE · RECHARGE</small></span>
+  </a>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+  <div class="nav-links" id="navLinks">
+   <a href="#home" onclick="closeMenu()">Home</a>
+   <a href="#about" onclick="closeMenu()">About</a>
+   <a href="#services" onclick="closeMenu()">Services</a>
+   <a href="#gallery" onclick="closeMenu()">Gallery</a>
+   <a href="#contact" onclick="closeMenu()">Contact</a>
+   <a href="tel:+61408928358" class="btn btn-green">Enquire Now ↗</a>
+  </div>
+ </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+ <img class="hero-bg"
+  src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=2000&q=90"
+  alt="Peaceful spa and massage setting"
+  onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=2000&q=85'">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">Welcome to The Massage Studio AY</div>
+   <h1>Your time.<br>Your space.<br><em>Your wellbeing.</em></h1>
+   <p>Step away from the everyday rush and make time for yourself. Discover a calm, welcoming massage studio in the heart of Mareeba.</p>
+   <div class="hero-actions">
+    <a class="btn btn-clay" href="tel:+61408928358">Enquire About an Appointment ↗</a>
+    <a class="btn btn-outline" href="#about">Discover the Studio</a>
+   </div>
+   <div class="hero-caption">Pause · Breathe · Take care of yourself</div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container intro">
+  <div class="intro-photos">
+   <img
+    src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1100&q=85"
+    alt="Relaxing massage studio environment"
+    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=85'">
+   <img
+    src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=700&q=85"
+    alt="Spa towels and relaxing details"
+    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=85'">
+  </div>
+  <div class="intro-copy">
+   <div class="eyebrow">A little time for yourself</div>
+   <h2>Welcome to a space for <span>wellbeing.</span></h2>
+   <p>The Massage Studio AY is located at Shop 12, 166 Byrnes Street, Mareeba, Queensland.</p>
+   <p>Whether you're looking to enquire about massage services or simply want to find out more about the studio, get in touch directly for further information.</p>
+   <a class="btn btn-green" href="tel:+61408928358">Contact the Studio ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="philosophy">
+ <div class="container philosophy-grid">
+  <div class="philosophy-item">
+   <h3>Make time</h3>
+   <p>Give yourself a moment away from the everyday routine.</p>
+  </div>
+  <div class="philosophy-item">
+   <h3>Slow down</h3>
+   <p>Enjoy a calmer moment and focus on your own wellbeing.</p>
+  </div>
+  <div class="philosophy-item">
+   <h3>Feel refreshed</h3>
+   <p>Make self-care part of your personal routine.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="services">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">Massage studio enquiries</div>
+   <h2>Explore your wellbeing options.</h2>
+   <p>Contact the studio to learn about available massage treatments and appointment options.</p>
+  </div>
+  <div class="services-grid">
+   <article class="service-card">
+    <div class="service-icon">🌿</div>
+    <h3>Massage enquiries</h3>
+    <p>Ask the studio about the massage services currently available.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">🕯️</div>
+    <h3>Time to unwind</h3>
+    <p>Find out more about the studio environment and your visit.</p>
+   </article>
+   <article class="service-card">
+    <div class="service-icon">♡</div>
+    <h3>Appointment enquiries</h3>
+    <p>Contact the team to discuss availability and appointment arrangements.</p>
+   </article>
+  </div>
+  <p class="service-note">Specific treatments, session durations, prices and practitioner qualifications should be confirmed directly with the studio.</p>
+ </div>
+</section>
+
+<section class="section gallery" id="gallery">
+ <div class="container">
+  <div class="section-heading">
+   <div class="eyebrow">A calmer atmosphere</div>
+   <h2>Little details. A peaceful feeling.</h2>
+   <p>Explore our wellness-inspired visual gallery.</p>
+  </div>
+  <div class="gallery-grid">
+   <img class="tall"
+    src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1000&q=85"
+    alt="Peaceful spa atmosphere"
+    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1000&q=85'">
+
+   <img
+    src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=700&q=85"
+    alt="Relaxing spa details"
+    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=700&q=85'">
+
+   <img
+    src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=700&q=85"
+    alt="Massage treatment environment"
+    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=85'">
+
+   <img
+    src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=85"
+    alt="Massage and wellness setting"
+    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=800&q=85'">
+
+   <img
+    src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=85"
+    alt="Relaxation and self-care"
+    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=85'">
+
+   <img
+    src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=85"
+    alt="Peaceful wellness atmosphere"
+    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=85'">
+
+   <img
+    src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=85"
+    alt="Calm self-care moment"
+    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=85'">
+  </div>
+  <p class="gallery-note">These are illustrative wellness and spa stock photographs, not verified photographs of The Massage Studio AY or its actual treatment rooms.</p>
+ </div>
+</section>
+
+<section class="section">
+ <div class="container wellness-feature">
+  <div>
+   <img
+    src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1100&q=85"
+    alt="Wellness and massage-inspired setting"
+    onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=1100&q=85'">
+  </div>
+  <div>
+   <div class="eyebrow">Your next visit</div>
+   <h2>Make a little room for self-care.</h2>
+   <p>Taking time for yourself can be a valuable part of your routine. Contact The Massage Studio AY to find out more about the services and appointments available.</p>
+   <p>For current treatment options, pricing and availability, please speak directly with the studio.</p>
+   <a class="btn btn-clay" href="tel:+61408928358">Call the Studio ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="enquiry">
+ <div class="container enquiry-inner">
+  <div>
+   <h2>Ready to make time for yourself?</h2>
+   <p>Get in touch with The Massage Studio AY in Mareeba.</p>
+  </div>
+  <a class="btn" href="tel:+61408928358">CONTACT THE STUDIO ↗</a>
+ </div>
+</section>
+
+<section class="section contact" id="contact">
+ <div class="container contact-grid">
+  <div class="contact-copy">
+   <div class="eyebrow">Visit the studio</div>
+   <h2>Find us in Mareeba.</h2>
+   <p>For enquiries about massage services and appointments, contact the studio directly.</p>
+   <div class="contact-list">
+    <div class="contact-row">
+     <div class="contact-icon">📍</div>
+     <div><strong>Address</strong><small>Shop 12/166 Byrnes St, Mareeba QLD 4880, Australia</small></div>
+    </div>
+    <div class="contact-row">
+     <div class="contact-icon">☎</div>
+     <div><strong>Phone</strong><small><a href="tel:+61408928358">+61 408 928 358</a></small></div>
+    </div>
+   </div>
+   <a class="btn btn-green" href="https://www.google.com/maps/place/The+Massage+Studio+AY/@-16.9943179,145.4221997,74m/data=!3m1!1e3!4m6!3m5!1s0x69827f7895ba023b:0x11a91f7fa67954a9!8m2!3d-16.9941425!4d145.4221997!16s%2Fg%2F11s7w37060" target="_blank" rel="noopener">Get Directions ↗</a>
+  </div>
+  <div>
+   <iframe class="map"
+    src="https://www.google.com/maps?q=-16.9941425,145.4221997&output=embed"
+    loading="lazy" allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Map showing The Massage Studio AY in Mareeba"></iframe>
+  </div>
+ </div>
+</section>
+
+<section class="container">
+ <div class="promo">
+  <div class="promo-inner">
+   <div class="eyebrow">Website design by Technizen Solutions</div>
+   <h2>LOVE THIS WEBSITE?</h2>
+   <h3>We Can Build A Similar Or Even Better Website For You.</h3>
+   <p>Give your business a professional online presence with a custom website and a domain like <strong>yourbusiness.com.au</strong>.</p>
+   <div class="promo-price">Single page website starting <span>A$299</span> for the first year.</div>
+   <p><strong>Renewal 60% OFF.</strong></p>
+   <div class="promo-benefits">
+    <span>✓ Your own domain</span>
+    <span>✓ Brand protection</span>
+    <span>✓ 24/7 online presence</span>
+    <span>✓ More enquiries</span>
+    <span>✓ Mobile-friendly design</span>
+    <span>✓ Better online visibility</span>
+    <span>✓ Booking & enquiry management</span>
+    <span>✓ Build customer confidence</span>
+   </div>
+   <div class="promo-actions">
+    <a class="btn btn-dark" href="https://wa.me/61342361236" target="_blank" rel="noopener">BUILD MY WEBSITE</a>
+    <a class="btn btn-orange" href="https://technizen.com.au/pay299" target="_blank" rel="noopener">Get this template</a>
+    <a class="btn btn-outline" href="https://technizen.com.au/promo" target="_blank" rel="noopener">Browse other templates</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div>
+    <a href="#home" class="brand">
+     <span class="brand-symbol" style="color:white;border-color:#a4ae96">AY</span>
+     <span class="brand-name" style="color:white">The Massage Studio AY<small>RELAX · RESTORE · RECHARGE</small></span>
+    </a>
+    <p style="margin-top:17px;max-width:300px">A massage studio located in Mareeba, Queensland. Get in touch to enquire about services and appointments.</p>
+   </div>
+   <div>
+    <h3>Explore</h3>
+    <div class="footer-links">
+     <a href="#home">Home</a>
+     <a href="#about">About</a>
+     <a href="#services">Services</a>
+     <a href="#gallery">Gallery</a>
+     <a href="#contact">Contact</a>
+    </div>
+   </div>
+   <div>
+    <h3>Contact</h3>
+    <div class="footer-links">
+     <a href="tel:+61408928358">+61 408 928 358</a>
+     <span style="color:#cbd3c8;font-size:12px">Shop 12/166 Byrnes St, Mareeba QLD 4880</span>
+    </div>
+   </div>
+  </div>
+
+  <div class="footer-bottom" id="7lbpme">
+
+      This sample website was developed by
+      <a href="https://technizen.in/">Technizen Solutions</a>.
+
+      <br><br>
+
+      Want a website like this for your business?
+      Contact Technizen Solutions.
+
+      <br><br>
+
+      © 2026 Technizen Solutions · Sample Website Concept
+
+  </div>
+ </div>
+</footer>
+
+<a class="floating-wa" href="https://wa.me/61342361236" target="_blank" rel="noopener" aria-label="Contact Technizen Solutions on WhatsApp">✆</a>
+
+<div class="popup" id="techPopup">
+ <div class="popup-card">
+  <div class="popup-logo">Technizen <span>Solutions</span></div>
+  <div class="eyebrow" style="margin-top:12px">Website concept preview</div>
+  <h2>Welcome to this sample website.</h2>
+  <p>This website is a sample concept developed by Technizen Solutions. All rights to this sample website design and concept are reserved by Technizen Solutions.</p>
+  <p>Want a professional website for your business? Visit our website or contact our team.</p>
+  <div class="popup-contact">
+   technizen.com.au<br>
+   WhatsApp: +61 3 4236 1236
+  </div>
+  <a class="btn btn-clay" href="https://technizen.com.au/promo" target="_blank" rel="noopener">Explore Website Packages ↗</a>
+  <button class="btn btn-green" style="width:100%;margin-top:10px;border:0;cursor:pointer" onclick="closePopup()">Continue to Website</button>
+ </div>
+</div>
+
+<script>
+function toggleMenu(){
+ document.getElementById("navLinks").classList.toggle("show");
+}
+function closeMenu(){
+ document.getElementById("navLinks").classList.remove("show");
+}
+function closePopup(){
+ document.getElementById("techPopup").style.display="none";
+}
+document.getElementById("techPopup").addEventListener("click",function(e){
+ if(e.target===this){closePopup();}
+});
+</script>
+
+</body>
+</html>
